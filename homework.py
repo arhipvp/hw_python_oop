@@ -60,7 +60,8 @@ class Running(Training, ):
     """Тренировка: бег."""
 
     def get_spent_calories(self) -> float:
-        return (18 * self.get_mean_speed() - 20) * self.weight / self.M_IN_KM * (self.duration * 60)
+        return ((18 * self.get_mean_speed() - 20)
+                * self.weight / self.M_IN_KM * (self.duration * 60))
 
 
 class SportsWalking(Training):
@@ -78,8 +79,8 @@ class SportsWalking(Training):
     def get_spent_calories(self) -> float:
         cal_1 = 0.035
         cal_2 = 0.029
-        return ((cal_1 * self.weight + (self.get_mean_speed()**2 // self.height)
-                * cal_2 * self.weight) * self.duration * 60)
+        return ((cal_1 * self.weight + (self.get_mean_speed()**2
+                // self.height) * cal_2 * self.weight) * self.duration * 60)
 
 
 class Swimming(Training):
@@ -99,7 +100,8 @@ class Swimming(Training):
         self.count_pool = count_pool
 
     def get_mean_speed(self) -> float:
-        result = self.length_pool * self.count_pool / self.M_IN_KM / self.duration
+        result = (self.length_pool * self.count_pool
+                  / self.M_IN_KM / self.duration)
         return result
 
     def get_spent_calories(self) -> float:
