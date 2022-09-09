@@ -5,6 +5,8 @@ class InfoMessage:
 
 class Training:
     """Базовый класс тренировки."""
+    M_IN_KM = 1000 #константа для перевода значений из метров в километры
+    LEN_STEP = 0.65 #расстояние, которое спортсмен преодолевает за один шаг или гребок
 
     def __init__(self,
                  action: int,
@@ -15,10 +17,12 @@ class Training:
 
     def get_distance(self) -> float:
         """Получить дистанцию в км."""
+        return action * LEN_STEP / M_IN_KM 
         pass
 
     def get_mean_speed(self) -> float:
         """Получить среднюю скорость движения."""
+        #преодоленная_дистанция_за_тренировку / время_тренировки 
         pass
 
     def get_spent_calories(self) -> float:
@@ -42,11 +46,18 @@ class SportsWalking(Training):
 
 class Swimming(Training):
     """Тренировка: плавание."""
+    LEN_STEP = 1.38 #расстояние, которое спортсмен преодолевает за один шаг или гребок
+
     pass
 
 
 def read_package(workout_type: str, data: list) -> Training:
     """Прочитать данные полученные от датчиков."""
+    print(workout_type,'---', data, '-read_packege')
+    if workout_type == 'SWM':
+            
+        elif workout_type == 'RUN':
+        else 
     pass
 
 
@@ -65,4 +76,3 @@ if __name__ == '__main__':
     for workout_type, data in packages:
         training = read_package(workout_type, data)
         main(training)
-
