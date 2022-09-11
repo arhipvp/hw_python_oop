@@ -1,5 +1,5 @@
 from dataclasses import asdict, dataclass
-from typing import ClassVar, List, Tuple
+from typing import ClassVar, List, Union
 
 
 @dataclass
@@ -53,11 +53,11 @@ class Training:
     def show_training_info(self) -> InfoMessage:
         """Вернуть информационное сообщение о выполненной тренировке."""
         return InfoMessage(
-                type(self).__name__,
-                self.duration,
-                self.get_distance(),
-                self.get_mean_speed(),
-                self.get_spent_calories()
+            type(self).__name__,
+            self.duration,
+            self.get_distance(),
+            self.get_mean_speed(),
+            self.get_spent_calories()
         )
 
 
@@ -68,8 +68,8 @@ class Running(Training):
 
     def get_spent_calories(self) -> float:
         return ((self.COEFF_CALORIE_1 * self.get_mean_speed()
-            - self.COEFF_CALORIE_2) * self.weight / self.M_IN_KM
-            * (self.duration * self.MIN_IN_HOURSE))
+                - self.COEFF_CALORIE_2) * self.weight / self.M_IN_KM
+                * (self.duration * self.MIN_IN_HOURSE))
 
 
 class SportsWalking(Training):
@@ -90,7 +90,7 @@ class SportsWalking(Training):
     def get_spent_calories(self) -> float:
         return (
             (self.COEFF_CALORIE_1 * self.weight + (self.get_mean_speed()**2
-            // self.height) * self.COEFF_CALORIE_2 * self.weight)
+             // self.height) * self.COEFF_CALORIE_2 * self.weight)
             * self.duration * self.MIN_IN_HOURSE
         )
 
@@ -127,7 +127,7 @@ class Swimming(Training):
         )
 
 
-def read_package(workout_type: str, data: Tuple[int, float]) -> Training:
+def read_package(workout_type: str, data: List[Union[int, float]]) -> Training:
     """Прочитать данные полученные от датчиков."""
     training_type = {
         'SWM': Swimming,
@@ -144,7 +144,7 @@ def main(training: Training) -> None:
 
 
 if __name__ == '__main__':
-    packages: Tuple [int, float]= [
+    packages = [
         ('SWM', [720, 1, 80, 25, 40]),
         ('RUN', [15000, 1, 75]),
         ('WLK', [9000, 1, 75, 180]),
