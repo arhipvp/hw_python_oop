@@ -1,3 +1,9 @@
+from ast import Try
+from dataclasses import dataclass
+
+@dataclass
+class 
+
 class InfoMessage:
     """Информационное сообщение о тренировке."""
     def __init__(self,
@@ -56,7 +62,7 @@ class Training:
                            self.get_spent_calories())
 
 
-class Running(Training, ):
+class Running(Training):
     """Тренировка: бег."""
 
     def get_spent_calories(self) -> float:
@@ -66,7 +72,6 @@ class Running(Training, ):
 
 class SportsWalking(Training):
     """Тренировка: спортивная ходьба."""
-    height = ''
 
     def __init__(self,
                  action: int,
@@ -86,8 +91,6 @@ class SportsWalking(Training):
 class Swimming(Training):
     """Тренировка: плавание."""
     LEN_STEP = 1.38
-    length_pool = ''
-    count_pool = ''
 
     def __init__(self,
                  action: int,
@@ -100,9 +103,8 @@ class Swimming(Training):
         self.count_pool = count_pool
 
     def get_mean_speed(self) -> float:
-        result = (self.length_pool * self.count_pool
+        return (self.length_pool * self.count_pool
                   / self.M_IN_KM / self.duration)
-        return result
 
     def get_spent_calories(self) -> float:
         return (self.get_mean_speed() + 1.1) * 2 * self.weight
@@ -110,16 +112,15 @@ class Swimming(Training):
 
 def read_package(workout_type: str, data: list) -> Training:
     """Прочитать данные полученные от датчиков."""
-    class_training = {'SWM': Swimming,
-                      'RUN': Running,
-                      'WLK': SportsWalking}
-    training = class_training[workout_type](*data)
-    return training
+    class_training = {
+        'SWM': Swimming,
+        'RUN': Running,
+        'WLK': SportsWalking}
+    return class_training[workout_type](*data)
 
 
 def main(training: Training) -> None:
-    info = training.show_training_info()
-    print(info.get_message())
+    print(training.show_training_info().get_message())
 
 
 if __name__ == '__main__':
